@@ -123,3 +123,22 @@ More examples live in [examples](examples), and orchestration notes live in [doc
 ## License
 
 MIT
+
+## Package entrypoints
+
+The package exposes two supported entrypoints:
+
+- `rootguard` is the command-line executable provided by `bin/rootguard.js`.
+- The package root (`import ... from "rootguard"`) resolves to `dist/index.js`,
+  which provides the library API. The `main` field and the `.` export both point
+  to this file.
+
+The TypeScript sources are under `src/`; `dist/` is generated and is not kept in
+Git. Build it before using the package from a source checkout:
+
+    npm install
+    npm run build
+
+When installing from npm, the package `prepack` script builds `dist/` before the
+tarball is created. Consumers should install the published package rather than
+expecting a source checkout to contain generated output.
